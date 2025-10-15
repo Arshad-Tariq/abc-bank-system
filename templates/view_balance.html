@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Account Balance - ABC Bank</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #e8f1ff, #ffffff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            width: 480px;
+            text-align: center;
+        }
+        h1 {
+            color: #0d47a1;
+            font-size: 26px;
+            margin-bottom: 12px;
+        }
+        p {
+            font-size: 18px;
+            color: #333;
+            margin-top: 16px;
+        }
+        .btn {
+            background-color: #1565c0;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 25px;
+            font-size: 16px;
+        }
+        .btn:hover {
+            background-color: #0d47a1;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>💰 Account Balance</h1>
+        <p>Hello, {{ customer_name or 'Customer' }}</p>
+        <p>Your current balance is:</p>
+        <p style="font-size:28px; color:#0d47a1; font-weight:bold;">₹ {{ balance or '0.00' }}</p>
+
+        <button class="btn" onclick="location.href='{{ url_for('dashboard') }}'">⬅ Back to Dashboard</button>
+    </div>
+</body>
+</html>

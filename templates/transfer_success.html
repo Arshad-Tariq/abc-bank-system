@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction Successful</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #e3f2fd, #e8f5e9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .success-box {
+            background-color: white;
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            width: 420px;
+        }
+        h2 {
+            color: #2e7d32;
+            font-size: 24px;
+        }
+        p {
+            color: #444;
+            margin: 8px 0;
+            font-size: 15px;
+        }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            background: #0d47a1;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+        }
+        a:hover {
+            background: #1565c0;
+        }
+    </style>
+</head>
+<body>
+    <div class="success-box">
+        <h2>✅ Transaction Successful!</h2>
+        <p><strong>From Account:</strong> {{ sender_acc }}</p>
+        <p><strong>To Account:</strong> {{ receiver_acc }}</p>
+        <p><strong>Amount Transferred:</strong> ₹{{ amount }}</p>
+        <p><strong>Remaining Balance:</strong> ₹{{ new_balance }}</p>
+        <p><strong>Transaction Time:</strong> {{ trans_time }}</p>
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    </div>
+</body>
+</html>

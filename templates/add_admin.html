@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Admin | ABC Bank</title>
+    <style>
+        body { font-family: 'Poppins', sans-serif; background: #e3f2fd; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .form-container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); width: 350px; text-align: center; }
+        h2 { color: #0d47a1; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #90caf9; border-radius: 8px; }
+        button { background-color: #0d47a1; color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; width: 100%; }
+        button:hover { background-color: #1565c0; }
+        a { display: block; margin-top: 15px; color: #0d47a1; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Add New Admin</h2>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <p style="color:green;">{{ messages[0] }}</p>
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('add_admin') }}">
+            <input type="text" name="username" placeholder="Enter Username" required>
+            <input type="password" name="password" placeholder="Enter Password" required>
+            <button type="submit">Add Admin</button>
+        </form>
+
+        <a href="{{ url_for('admin_dashboard') }}">⬅ Back to Dashboard</a>
+    </div>
+</body>
+</html>

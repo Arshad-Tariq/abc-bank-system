@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Statement | ABC Bank</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #eaf2ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 900px;
+            padding: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #0d47a1;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: center;
+        }
+
+        th {
+            background: #0d47a1;
+            color: #fff;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f6ff;
+        }
+
+        tr:nth-child(odd) {
+            background-color: #ffffff;
+        }
+
+        tr:hover {
+            background-color: #e3f2fd;
+            transition: 0.3s;
+        }
+
+        a.btn {
+            display: inline-block;
+            background: #0d47a1;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            text-align: center;
+            transition: 0.3s;
+            margin: 0 auto;
+            display: block;
+            width: fit-content;
+        }
+
+        a.btn:hover {
+            background: #1565c0;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #78909c;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>📄 Mini Statement - {{ customer_name }}</h2>
+        <table>
+            <tr>
+                <th>TXN ID</th>
+                <th>ACCOUNT NO</th>
+                <th>TYPE</th>
+                <th>AMOUNT (₹)</th>
+                <th>DATE & TIME</th>
+                <th>REMARKS</th>
+            </tr>
+
+            {% for txn in transactions %}
+            <tr>
+                <td>{{ txn[0] }}</td>
+                <td>{{ txn[1] }}</td>
+                <td>{{ txn[2] }}</td>
+                <td>{{ "%.2f" | format(txn[3]) }}</td>
+                <td>{{ txn[4] }}</td>
+                <td>{{ txn[5] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <a href="{{ url_for('dashboard') }}" class="btn">⬅ Back to Dashboard</a>
+
+        <footer>© 2025 ABC Bank | Secure Digital Banking</footer>
+    </div>
+</body>
+</html>

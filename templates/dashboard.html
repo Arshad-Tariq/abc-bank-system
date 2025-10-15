@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard | ABC Bank</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #e3f2fd, #f0f9ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .dashboard-container {
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 1000px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #0d47a1;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            color: #546e7a;
+            font-size: 1rem;
+            margin-bottom: 30px;
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            justify-content: center;
+        }
+
+        a.btn {
+            background-color: #0d47a1;
+            color: #ffffff;
+            padding: 14px 18px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        a.btn:hover {
+            background-color: #1565c0;
+            transform: translateY(-3px);
+        }
+
+        .logout {
+            background-color: #b71c1c !important;
+        }
+
+        .logout:hover {
+            background-color: #d32f2f !important;
+        }
+
+        footer {
+            margin-top: 35px;
+            font-size: 14px;
+            color: #78909c;
+        }
+
+        /* Flash message styling */
+        .flash-message {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+
+        <!-- Flash message -->
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-message">
+                    {{ messages[0] }}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <h1>Welcome, {{ customer_name }} 👋</h1>
+        <p class="subtitle">Select an option below to manage your banking activities</p>
+
+        <div class="button-grid">
+            <a href="{{ url_for('view_balance') }}" class="btn">💰 View Balance</a>
+            <a href="{{ url_for('statement') }}" class="btn">📄 Mini Statement</a>
+            <a href="{{ url_for('transfer') }}" class="btn">💸 Fund Transfer</a>
+            <a href="{{ url_for('loan_request') }}" class="btn">🏦 Request Loan</a>
+            <a href="{{ url_for('loan_status') }}" class="btn">📊 Loan Status</a>
+            <a href="{{ url_for('view_details') }}" class="btn">👤 View Profile</a>
+            <a href="{{ url_for('logout') }}" class="btn logout">🚪 Logout</a>
+            <a href="{{ url_for('loan_statement', loan_id=4) }}" class="btn">📘 Loan Statement</a>
+
+        </div>
+
+        <footer>&copy; 2025 ABC Bank | Secure Digital Banking</footer>
+    </div>
+</body>
+</html>

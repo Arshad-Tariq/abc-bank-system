@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Request | ABC Bank</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            background: linear-gradient(135deg, #e3f2fd, #f0f9ff);
+            font-family: 'Poppins', sans-serif;
+        }
+        .container {
+            width: 420px;
+            margin: 80px auto;
+            background: #fff;
+            padding: 35px 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #0d47a1;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            color: #0d47a1;
+            font-weight: 500;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 8px;
+            border: 1px solid #90a4ae;
+        }
+        button {
+            background-color: #0d47a1;
+            color: #fff;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #1565c0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Apply for a Loan</h2>
+        <form method="POST">
+            <label for="loan_type">Loan Type</label>
+            <select id="loan_type" name="loan_type" required>
+                <option value="">--Select Type--</option>
+                <option value="Personal">Personal Loan</option>
+                <option value="Home">Home Loan</option>
+                <option value="Education">Education Loan</option>
+                <option value="Vehicle">Vehicle Loan</option>
+            </select>
+
+            <label for="amount">Loan Amount</label>
+            <input type="number" id="amount" name="amount" placeholder="Enter amount" required>
+
+            <label for="duration">Duration (in months)</label>
+            <input type="number" id="duration" name="duration" placeholder="e.g. 24" required>
+
+            <button type="submit">Submit Request</button>
+        </form>
+    </div>
+</body>
+</html>

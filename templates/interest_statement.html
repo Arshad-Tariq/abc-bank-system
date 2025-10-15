@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Interest Credit Report</title>
+    <style>
+        body { background: #f4f8fc; font-family: 'Poppins', sans-serif; text-align: center; }
+        h2 { color: #0d47a1; }
+        table { margin: 20px auto; border-collapse: collapse; width: 80%; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        th, td { padding: 12px; border-bottom: 1px solid #ddd; }
+        th { background-color: #0d47a1; color: white; }
+        tr:nth-child(even) { background: #f2f6fc; }
+        .back-btn { text-decoration: none; background: #0d47a1; color: white; padding: 10px 20px; border-radius: 8px; margin-top: 20px; display: inline-block; }
+    </style>
+</head>
+<body>
+    <h2>💰 Monthly Interest Credit Report</h2>
+    <table>
+        <tr>
+            <th>Customer Name</th>
+            <th>Account No</th>
+            <th>Interest Rate (%)</th>
+            <th>Interest Credited (₹)</th>
+            <th>Transaction Time</th>
+        </tr>
+        {% for record in interest_records %}
+        <tr>
+            <td>{{ record.customer }}</td>
+            <td>{{ record.account }}</td>
+            <td>{{ record.rate }}</td>
+            <td>{{ record.amount }}</td>
+            <td>{{ record.time }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="{{ url_for('admin_dashboard') }}" class="back-btn">← Back to Dashboard</a>
+</body>
+</html>
